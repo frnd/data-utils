@@ -16,6 +16,48 @@ tree packages), with short examples taken from the unit tests.
 
 Both components are intentionally lightweight.
 
+### Categorization Matrix
+
+Organizes items from a list into a table-like structure by creating a two-dimensional contingency
+table.
+
+Classifies items along two axes (rows and columns) based on provided resolver functions. Each item
+is placed in the appropriate cell determined by its row and column classifications.
+
+#### Parameters
+
+- **items** `Array` - The list of items to categorize
+- **rowResolver** `Function` - Function that determines the row classification for each item
+- **columnResolver** `Function` - Function that determines the column classification for each item
+
+#### Returns
+
+`Matrix` - A two-dimensional matrix where keys are row/column values and values are arrays of
+categorized items
+
+#### Example
+
+Matrix organization by age group and gender. From the following table of persons:
+
+| Name    | Date of Birth | Sex    |
+|---------|---------------|--------|
+| Señor   | 11-04-1973    | MALE   |
+| Niña    | 30-10-2011    | FEMALE |
+| Señora  | 18-12-1985    | FEMALE |
+| Lolo    | 18-12-1980    | null   |
+| Lolailo | null          | MALE   |
+| Laloile | null          | null   |
+
+A matrix is created categorizing the items in the respective columns.
+
+|        | null | CHILDHOOD | ADULTHOOD |
+|--------|------|-----------|-----------|
+| null   | 1    |           | 1         |
+| MALE   | 1    |           | 1         |
+| FEMALE |      | 1         | 1         |
+
+### Tree
+
 ## Package summary
 
 - es.frnd.matrix
