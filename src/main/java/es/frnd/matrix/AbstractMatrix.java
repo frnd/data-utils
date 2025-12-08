@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright 2013 Fernando Gonz�lez.
+ * Copyright 2013 Fernando González.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -682,23 +682,19 @@ public abstract class AbstractMatrix<R, C, T, V> implements Matrix<R, C, T, V> {
 
   @Override
   public String toString() {
-    StringBuffer buffer = new StringBuffer();
-    buffer.append(String.format("%10s |", ""));
-    for (C column : columnKeySet()) {
-      buffer.append(String.format("%10s |", column));
-    }
+    StringBuilder buffer = new StringBuilder();
+    buffer.append(String.format("| %10s |", ""));
+    columnKeySet().stream()
+      .forEach(column -> buffer.append(String.format(" %10s |", column)));
     buffer.append("\n");
-    for (R row : rowKeySet()) {
-      buffer.append(String.format("%10s |", row));
-      for (C column : columnKeySet()) {
-        if (contains(row, column)) {
-          buffer.append(String.format("%10s |", get(row, column).getValue().toString()));
-        } else {
-          buffer.append(String.format("%10s |", ""));
-        }
-      }
+    rowKeySet().stream().forEach(row -> {
+      buffer.append(String.format("| %10s |", row));
+      columnKeySet().stream().forEach(column -> {
+      String value = contains(row, column) ? get(row, column).getValue().toString() : "";
+      buffer.append(String.format(" %10s |", value));
+      });
       buffer.append("\n");
-    }
+    });
     return buffer.toString();
   }
 
