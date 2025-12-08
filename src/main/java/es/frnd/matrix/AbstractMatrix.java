@@ -65,7 +65,8 @@ public abstract class AbstractMatrix<R, C, T, V> implements Matrix<R, C, T, V> {
   protected abstract Resolver<T, C> getColResolver();
 
   /**
-   *
+   * Return the internal map used to store the cells of a row.
+   * 
    * @return a new backing map
    */
   protected abstract Map<C, Cell<T, V>> createBackingMap();
@@ -77,8 +78,12 @@ public abstract class AbstractMatrix<R, C, T, V> implements Matrix<R, C, T, V> {
    */
   protected abstract Cell<T, V> createCell();
 
-  public AbstractMatrix(Map<R, Map<C, Matrix.Cell<T, V>>> backingMap, List<T> allItems,
-      Map<C, Cell<T, V>> totalRow, Map<R, Cell<T, V>> totalColumn, Cell<T, V> total) {
+  public AbstractMatrix(
+      Map<R, Map<C, Matrix.Cell<T, V>>> backingMap, 
+      List<T> allItems,
+      Map<C, Cell<T, V>> totalRow, 
+      Map<R, Cell<T, V>> totalColumn, 
+      Cell<T, V> total) {
     super();
     this.backingMap = backingMap;
     this.totalRow = totalRow;
@@ -685,13 +690,13 @@ public abstract class AbstractMatrix<R, C, T, V> implements Matrix<R, C, T, V> {
     StringBuilder buffer = new StringBuilder();
     buffer.append(String.format("| %10s |", ""));
     columnKeySet().stream()
-      .forEach(column -> buffer.append(String.format(" %10s |", column)));
+        .forEach(column -> buffer.append(String.format(" %10s |", column)));
     buffer.append("\n");
     rowKeySet().stream().forEach(row -> {
       buffer.append(String.format("| %10s |", row));
       columnKeySet().stream().forEach(column -> {
-      String value = contains(row, column) ? get(row, column).getValue().toString() : "";
-      buffer.append(String.format(" %10s |", value));
+        String value = contains(row, column) ? get(row, column).getValue().toString() : "";
+        buffer.append(String.format(" %10s |", value));
       });
       buffer.append("\n");
     });

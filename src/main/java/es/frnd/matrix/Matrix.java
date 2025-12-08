@@ -29,11 +29,20 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Categorization matrix.
+ * Categorization matrix that organizes items from a list into a table-like structure.
+ *
+ * Items are classified along two axes (rows and columns) based on resolvers, creating a
+ * contingency table. For example:
+ * <pre>
+ * |            |       null |  CHILDHOOD |  ADULTHOOD |
+ * |       null |          1 |            |          1 |
+ * |       MALE |          1 |            |          1 |
+ * |     FEMALE |            |          1 |          1 |
+ * </pre>
  *
  * @param <R> the type of the table row keys
  * @param <C> the type of the table column keys
- * @param <V> the type of the cell values. The summary of all items in the cell.
+ * @param <V> the type of the cell values (the accumulated summary of all items in the cell)
  * @param <T> the type of the items to categorize
  * @author Fernando Gonzalez
  */
