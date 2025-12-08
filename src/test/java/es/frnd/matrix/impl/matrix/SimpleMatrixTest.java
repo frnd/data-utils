@@ -12,13 +12,10 @@ import es.frnd.matrix.Matrix;
 import es.frnd.matrix.Matrix.Cell;
 import es.frnd.matrix.Matrix.Resolver;
 import es.frnd.matrix.generic.GenericMatrix;
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collection;
-import java.util.Date;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Disabled;
@@ -32,10 +29,10 @@ public class SimpleMatrixTest {
   static class Person {
 
     String name;
-    Date dob;
+    LocalDate dob;
     Sex sex;
 
-    public Person(String name, Date dob, Sex sex) {
+    public Person(String name, LocalDate dob, Sex sex) {
       this.name = name;
       this.dob = dob;
       this.sex = sex;
@@ -84,11 +81,9 @@ public class SimpleMatrixTest {
       if (person.dob == null) {
         return null;
       }
-      Calendar today = Calendar.getInstance();
-      Calendar calendar = Calendar.getInstance();
-      calendar.setTime(person.dob);
-      calendar.add(Calendar.YEAR, AMOUNTOFYEARS);
-      return calendar.after(today) ? LegalDOBStatus.CHILDHOOD : LegalDOBStatus.ADULTHOOD;
+      java.time.LocalDate today = java.time.LocalDate.now();
+      return person.dob.plusYears(AMOUNTOFYEARS).isAfter(today) ? LegalDOBStatus.CHILDHOOD
+          : LegalDOBStatus.ADULTHOOD;
     }
 
   }
@@ -101,18 +96,18 @@ public class SimpleMatrixTest {
   }
 
   @Test
-  public void simpleMatrix() throws ParseException {
+  public void simpleMatrix() {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter;
+    formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    persons.add(new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE));
-    persons.add(new Person("Niña", formatter.parse("30-10-2011"), Sex.FEMALE));
-    persons.add(new Person("Señora", formatter.parse("18-12-1985"), Sex.FEMALE));
-    persons.add(new Person("Lolo", formatter.parse("18-12-1980"), null));
+    persons.add(new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE));
+    persons.add(new Person("Niña", LocalDate.parse("30-10-2011", formatter), Sex.FEMALE));
+    persons.add(new Person("Señora", LocalDate.parse("18-12-1985", formatter), Sex.FEMALE));
+    persons.add(new Person("Lolo", LocalDate.parse("18-12-1980", formatter), null));
     persons.add(new Person("Lolailo", null, Sex.MALE));
     persons.add(new Person("Laloile", null, null));
 
@@ -162,16 +157,16 @@ public class SimpleMatrixTest {
   }
 
   @Test
-  public void simpleMatrixCellSet() throws ParseException {
+  public void simpleMatrixCellSet() {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter;
+    formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    persons.add(new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE));
-    persons.add(new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE));
+    persons.add(new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE));
+    persons.add(new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE));
 
     matrix = new GenericMatrix<>(
         new SexResolver(),
@@ -198,15 +193,14 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    Person fernando = new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE);
+    Person fernando = new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE);
     persons.add(fernando);
-    Person pepe = new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE);
+    Person pepe = new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE);
     persons.add(pepe);
-    Person lolo = new Person("Lolo", formatter.parse("11-04-1978"), Sex.MALE);
+    Person lolo = new Person("Lolo", LocalDate.parse("11-04-1978", formatter), Sex.MALE);
 
     matrix = new GenericMatrix<>(new SexResolver(),
         new DateResolver(), new CountAccumulator());
@@ -223,12 +217,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    persons.add(new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE));
-    persons.add(new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE));
+    persons.add(new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE));
+    persons.add(new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE));
 
     matrix = new GenericMatrix<>(new SexResolver(),
         new DateResolver(), new CountAccumulator());
@@ -244,12 +237,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    persons.add(new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE));
-    persons.add(new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE));
+    persons.add(new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE));
+    persons.add(new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE));
 
     matrix = new GenericMatrix<>(new SexResolver(),
         new DateResolver(), new CountAccumulator());
@@ -268,12 +260,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    persons.add(new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE));
-    persons.add(new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE));
+    persons.add(new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE));
+    persons.add(new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE));
 
     matrix = new GenericMatrix<>(new SexResolver(),
         new DateResolver(), new CountAccumulator());
@@ -289,12 +280,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    persons.add(new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE));
-    persons.add(new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE));
+    persons.add(new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE));
+    persons.add(new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE));
 
     matrix = new GenericMatrix<>(new SexResolver(),
         new DateResolver(), new CountAccumulator());
@@ -309,12 +299,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    persons.add(new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE));
-    persons.add(new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE));
+    persons.add(new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE));
+    persons.add(new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE));
 
     matrix = new GenericMatrix<>(new SexResolver(),
         new DateResolver(), new CountAccumulator());
@@ -332,12 +321,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    Person fernando = new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE);
-    Person pepe = new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE);
+    Person fernando = new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE);
+    Person pepe = new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE);
     persons.add(fernando);
     persons.add(pepe);
 
@@ -365,12 +353,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    Person fernando = new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE);
-    Person pepe = new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE);
+    Person fernando = new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE);
+    Person pepe = new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE);
     persons.add(fernando);
     persons.add(pepe);
 
@@ -392,12 +379,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    Person fernando = new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE);
-    Person pepe = new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE);
+    Person fernando = new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE);
+    Person pepe = new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE);
     persons.add(fernando);
     persons.add(pepe);
 
@@ -426,12 +412,11 @@ public class SimpleMatrixTest {
     List<Person> persons;
     Matrix<Sex, LegalDOBStatus, Person, Integer> matrix;
 
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    Person fernando = new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE);
-    Person pepe = new Person("Pepe", formatter.parse("11-04-1978"), Sex.MALE);
+    Person fernando = new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE);
+    Person pepe = new Person("Pepe", LocalDate.parse("11-04-1978", formatter), Sex.MALE);
     persons.add(fernando);
     persons.add(pepe);
 

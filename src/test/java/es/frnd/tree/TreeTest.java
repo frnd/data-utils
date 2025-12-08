@@ -2,30 +2,27 @@ package es.frnd.tree;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import org.joda.time.DateTime;
-import org.joda.time.Years;
 import org.junit.jupiter.api.Test;
 
 public class TreeTest {
 
   @Test
-  public void test() throws ParseException {
+  public void test() {
 
     List<Person> persons;
-    DateFormat formatter;
-    formatter = new SimpleDateFormat("dd-MM-yyyy");
+    DateTimeFormatter formatter;
+    formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     persons = new ArrayList<>();
-    persons.add(new Person("Señor", formatter.parse("11-04-1979"), Sex.MALE));
-    persons.add(new Person("Niña", formatter.parse("30-10-2011"), Sex.FEMALE));
-    persons.add(new Person("Señora", formatter.parse("18-12-1985"), Sex.FEMALE));
-    persons.add(new Person("Lolo", formatter.parse("18-12-1980"), null));
+    persons.add(new Person("Señor", LocalDate.parse("11-04-1979", formatter), Sex.MALE));
+    persons.add(new Person("Niña", LocalDate.parse("30-10-2011", formatter), Sex.FEMALE));
+    persons.add(new Person("Señora", LocalDate.parse("18-12-1985", formatter), Sex.FEMALE));
+    persons.add(new Person("Lolo", LocalDate.parse("18-12-1980", formatter), null));
     persons.add(new Person("Lolailo", null, Sex.MALE));
     persons.add(new Person("Laloile", null, null));
 
@@ -35,9 +32,8 @@ public class TreeTest {
       if (item.dob == null) {
         return null;
       }
-      DateTime today = DateTime.now();
-      Years yearsBetween = Years.yearsBetween(new DateTime(item.dob.getTime()), today);
-      return yearsBetween.getYears();
+      LocalDate today = LocalDate.now();
+      return Period.between(item.dob, today).getYears();
     };
 
     List<Resolver<Person, ?>> resolvers = new ArrayList<>();
@@ -65,10 +61,10 @@ public class TreeTest {
   static class Person {
 
     String name;
-    Date dob;
+    LocalDate dob;
     Sex sex;
 
-    public Person(String name, Date dob, Sex sex) {
+    public Person(String name, LocalDate dob, Sex sex) {
       this.name = name;
       this.dob = dob;
       this.sex = sex;
